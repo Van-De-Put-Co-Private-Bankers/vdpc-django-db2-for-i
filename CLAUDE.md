@@ -81,9 +81,10 @@ This file holds the project's design and what is specific to Claude.
   release notes and record the impact in `docs/DJANGO_VERSIONS.md`.
 
 ### Python
-- Python **3.12, 3.13, 3.14**, and **3.15** with Django 6.1 (6.1.3 or later, through an
-  environment marker in `pyproject.toml`) — verify per Django version in its release notes
-  (including the minimum 6.0.x and 5.2.x patch releases that support 3.14).
+- Python **3.12, 3.13, 3.14**, and **3.15** with Django 6.1 (6.1.3 or later; not enforced
+  in `pyproject.toml`, so 5.2 and 6.0 install on 3.15, docs/DECISIONS.md). Verify per
+  Django version in its release notes (including the minimum 6.0.x and 5.2.x patch
+  releases that support 3.14).
 
 ### IBM i
 - Minimum and primary target: **IBM i 7.5**. 7.4 may be added later on request; the

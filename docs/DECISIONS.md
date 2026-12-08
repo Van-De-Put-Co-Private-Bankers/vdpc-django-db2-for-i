@@ -1901,3 +1901,17 @@ Lightweight records of non-obvious decisions: date, decision, why, alternatives.
   the job CCSID (checked on the server), which would make a migration work on
   one IBM i and fail on another; replacing or dropping other characters (silent
   data loss). For JSON: keeping the flag off.
+
+## 2026-12-08: No Django 6.1.3 minimum on Python 3.15
+- **Decision:** remove the environment marker
+  `"Django>=6.1.3; python_version >= '3.15'"` from `pyproject.toml`; on
+  Python 3.15 every Django of the normal range installs. Supported and tested
+  on 3.15 stays Django 6.1.3 or later (the matrix is unchanged). This reverses
+  phase 7, answer 7.
+- **Why:** the marker made pip and Poetry refuse the backend in projects that
+  run Django 5.2 LTS on a Python 3.15 image.
+- **Alternatives:** keep the marker (such projects use Python 3.14 or Django
+  6.1.3+); open only 5.2 on 3.15
+  (`"Django!=6.0.*,!=6.1.0,!=6.1.1,!=6.1.2; python_version >= '3.15'"`), harder
+  to read for little gain; add 5.2 and 6.0 × 3.15 to the matrix (it would also
+  move their IBM i tests and status run to 3.15).
