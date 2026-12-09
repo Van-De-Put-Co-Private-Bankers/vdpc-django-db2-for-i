@@ -160,8 +160,9 @@ the IBM i Access ODBC Driver.
   [IBM i requirements](docs/user/IBM-i-Requirements.md).
 - **IBM i Access ODBC Driver** and unixODBC, see
   [ODBC driver setup](docs/user/ODBC-Driver-Setup.md).
-- **Python** 3.12, 3.13 or 3.14; 3.15 with Django 6.1.3 or later (pip
-  picks it on 3.15).
+- **Python** 3.12, 3.13 or 3.14; 3.15 with Django 6.1.3 or later (Django
+  5.2 and 6.0 install on 3.15 too, but Django does not support them there
+  and they are not tested).
 - **Django** 5.2 LTS (5.2.12 or later), 6.0 (6.0.3 or later) or 6.1; always
   use the latest security release of your Django version
   ([supported versions](docs/DJANGO_VERSIONS.md)).

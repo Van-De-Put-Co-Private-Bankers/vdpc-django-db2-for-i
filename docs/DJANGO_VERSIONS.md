@@ -30,7 +30,7 @@ this file marked "planned" is implemented yet.
 
 | Django | Django's Python support | Our matrix | pyproject floor |
 |---|---|---|---|
-| 6.1 | 3.12, 3.13, 3.14, 3.15 (3.15 from 6.1.3) | 3.12, 3.13, 3.14, 3.15 | 6.1.0; 6.1.3 on Python 3.15 (environment marker) |
+| 6.1 | 3.12, 3.13, 3.14, 3.15 (3.15 from 6.1.3) | 3.12, 3.13, 3.14, 3.15 | 6.1.0 |
 | 6.0 | 3.12, 3.13, 3.14 | 3.12, 3.13, 3.14 | 6.0.3 (pyproject floor) |
 | 5.2 LTS | 3.10–3.14 (3.14 from 5.2.8) | 3.12, 3.13, 3.14 | 5.2.12 (pyproject floor) |
 
@@ -44,14 +44,11 @@ tests 3.14 on every version. The release notes say:
   `6.1.3.txt` (2026-11-03): "It also adds compatibility with Python 3.15."
 
 **Python 3.15** (phase 7, #233): only Django 6.1.3 and later support it; 6.0
-and 5.2 stop at 3.14. The minimum Django stays as it is for everyone; an
-environment marker next to the normal range asks for 6.1.3 or later on
-Python 3.15 only:
-
-```toml
-"Django>=5.2.12,!=6.0.0,!=6.0.1,!=6.0.2,<6.2",
-"Django>=6.1.3; python_version >= '3.15'",
-```
+and 5.2 stop at 3.14. The matrix tests 3.15 with 6.1 only. `pyproject.toml`
+does not enforce this: the environment marker that asked for 6.1.3 or later
+on Python 3.15 (`"Django>=6.1.3; python_version >= '3.15'"`) was removed on
+2026-12-08 (docs/DECISIONS.md), so Django 5.2 and 6.0 install on 3.15 too,
+untested.
 
 pyodbc has `cp315` wheels from 5.5.0 (2026-11-08); the floor `>=5.3` stays,
 pip picks a version with a wheel. Free-threaded Python (`3.15t`) is not
